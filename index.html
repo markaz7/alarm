@@ -128,7 +128,7 @@ const latin=s=>s.replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,
 
 const SENSORS=[['MQ2','گاز و دود'],['SHT','دما و رطوبت'],['ADXL','ضربه'],['PIR','چشمی حرکتی'],['REMOTE','گیرنده ریموت'],['LIGHT','نور'],['DOOR','مگنت درب'],['PIEZO','کلید اصلی آژیر']];
 let tab='sys',sensor='DOOR',slot=1,newPass='';
-const val={TEMP:45,HUM:75,LUX:1200};
+const val=cfg.val={TEMP:45,HUM:75,LUX:1200,...cfg.val};
 
 /* every command button carries: data-c command, data-t title, data-d description */
 const attr=(c,t,d)=>`data-c="${c}" data-t="${t}" data-d="${d||''}"`;
@@ -266,7 +266,7 @@ document.addEventListener('click',e=>{
     if(!/^\d{4}$/.test(n))$('aerr').textContent='رمز جدید باید ۴ رقم باشد.';
     else{$('aerr').textContent='';fire('PASS '+n,'تغییر رمز','بعد از تایید دستگاه، رمز برنامه را هم عوض کن',n)}}
 });
-document.addEventListener('input',e=>{const n=e.target.dataset.draft;if(n)draft[n]=e.target.value;const k=e.target.dataset.range;if(k){val[k]=+e.target.value;$('o'+k).textContent=val[k]}});
+document.addEventListener('input',e=>{const n=e.target.dataset.draft;if(n)draft[n]=e.target.value;const k=e.target.dataset.range;if(k){val[k]=+e.target.value;$('o'+k).textContent=val[k];store()}});
 $('send').onclick=()=>{$('sheet').close();setTimeout(commit,0)};
 $('rclose').onclick=()=>$('rename').close();
 $('rsave').onclick=()=>{cfg.relays[editing-1]={name:$('rname').value.trim(),style:+$('rstyle').value};store();$('rename').close();render()};
